@@ -9,7 +9,6 @@
 <meta http-equiv="Expires" content="0">
 <link rel="icon" href="data:,">
 <title>FLASH⚡️</title>
-<meta name="description" content="恋愛❓充電シミュレーションゲーム。ヒロインと一緒に、FLASHでの充電をまるごと体験！">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FLASH⚡️ 恋愛❓充電シミュレーションゲーム">
 <meta property="og:description" content="ヒロインと一緒に、FLASHでの充電をまるごと体験！">
@@ -4308,6 +4307,76 @@ button:disabled{pointer-events:none}
    longer half still fits on its own line instead of overflowing */
 @media (orientation:landscape) and (min-width:560px){
  .catch{font-size:min(20.5px,2.85vw)}
+}
+
+/* ===== result in the X in-app browser (effective height ~560-620px):
+   the bill's 超過料金 / 合計 rows were clipped behind the もう一度
+   button (50px overlap at 390x560, 10px at 390x600) because the
+   fixed rows + message window + buttons left the flexible stage
+   below its minimum and .resultScroll hid the overflow. Compress
+   the result screen only, in steps as the height drops: padding,
+   stage art, headline, hearts, bill row spacing, button height and
+   the message window each give up a few px, so every bill row
+   (スポット / 充電 / 充電料金 / 超過料金 / 合計) stays whole above
+   the buttons with no scrolling. Bill text stays 15px+ down to
+   560px; taller phones, landscape and Duo are untouched. ===== */
+@media (max-width:639px) and (orientation:portrait) and (max-height:660px){
+ #app[data-screen="result"] #progress{padding:3px 12px 2px}
+ #app[data-screen="result"] .step i{height:6px}
+ #app[data-screen="result"] #novel{margin:4px 9px calc(5px + var(--bottom))}
+ #app[data-screen="result"] #novelHeroine{width:92px;height:118px}
+ #app[data-screen="result"] #msgBox{padding:7px 12px 8px}
+ #app[data-screen="result"] #namePlate{font-size:16px;padding:2px 16px}
+ #app[data-screen="result"] #guide{font-size:17.5px;line-height:1.48}
+ #resultStage{min-height:34px}
+ .resultHero{padding-top:2px}
+ .complete{font-size:15px;padding:2.5px 16px}
+ .yahari{font-size:min(26px,7.8vw);line-height:1.22;margin:1px 0 0}
+ .scoreList{margin-top:3px;padding:0 14px}
+ .scoreList .row{padding:4px 0}
+ .scoreList .hearts{font-size:24px}
+ #scr-result .pad{padding-top:4px}
+ #resultBill{padding:7px 14px}
+ #resultBill .row{padding:2.4px 0;line-height:1.36}
+ #resultBill .total{font-size:21px;padding-top:4px;margin-top:2px}
+ #scr-result .btnCol{padding:5px 12px 2px;gap:5px}
+ #scr-result .btnCol .bigbtn{padding:11px}
+ #scr-result .btnCol .subbtn{padding:9px}
+}
+@media (max-width:639px) and (orientation:portrait) and (max-height:585px){
+ #app[data-screen="result"] #novelHeroine{width:84px;height:108px}
+ #app[data-screen="result"] #guide{font-size:17px}
+ #app[data-screen="result"] #namePlate{font-size:15.5px}
+ #resultStage{min-height:30px}
+ .complete{font-size:14px;padding:2px 15px}
+ .yahari{font-size:min(24px,7.4vw)}
+ .scoreList .row{padding:3px 0}
+ .scoreList .hearts{font-size:22px}
+ #resultBill{font-size:15px;padding:6px 13px}
+ #resultBill .row{padding:2px 0;line-height:1.34}
+ #resultBill .total{font-size:19.5px;padding-top:4px}
+ #scr-result .btnCol .bigbtn{font-size:20px;padding:10px}
+ #scr-result .btnCol .subbtn{font-size:17px;padding:8px}
+}
+@media (max-width:639px) and (orientation:portrait) and (max-height:545px){
+ #app[data-screen="result"] #progress{padding:2px 12px 1px}
+ #app[data-screen="result"] #novel{margin:3px 9px calc(4px + var(--bottom))}
+ #app[data-screen="result"] #novelHeroine{width:76px;height:98px}
+ #app[data-screen="result"] #msgBox{padding:6px 11px 7px}
+ #app[data-screen="result"] #guide{font-size:16.5px;line-height:1.45}
+ #app[data-screen="result"] #namePlate{font-size:15px;padding:1.5px 14px}
+ #resultStage{min-height:26px}
+ .complete{font-size:13.5px;padding:2px 14px}
+ .yahari{font-size:min(22px,7vw)}
+ .scoreList .row{padding:2.5px 0}
+ .scoreList .hearts{font-size:20px}
+ #scr-result .pad{padding-top:3px}
+ #resultBill{font-size:14.5px;padding:5px 12px}
+ #resultBill .row{padding:1.8px 0;line-height:1.32}
+ #resultBill .total{font-size:18.5px;padding-top:3px}
+ #scr-result .btnCol{padding-top:4px;gap:4px}
+ #scr-result .btnCol .bigbtn{font-size:19px;padding:9px}
+ #scr-result .btnCol .subbtn{font-size:16px;padding:7px}
 }
 </style>
 </head>
